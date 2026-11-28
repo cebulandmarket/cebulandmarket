@@ -1005,3 +1005,6 @@ body:has(#pageContent) .contact-btn {
   .stats-grid, .steps-grid { grid-template-columns: 1fr; }
   body:has(#pageContent) .hero { height: 70vh !important; min-height: 400px !important; }
 }
+
+/* Real brand logos on the floating contact buttons */
+.float-btn svg { width: 24px; height: 24px; fill: #fff; display: block; }
