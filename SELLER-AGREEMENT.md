@@ -1,5 +1,7 @@
 # CEBULANDMARKET — PROPERTY SELLER LISTING AGREEMENT
 
+> **Revised version — effective November 28, 2026.** This revised Agreement replaces all earlier versions. Under this version, there is **no listing fee**.
+
 **This Agreement is entered into by and between:**
 
 **THE PLATFORM:** CEBULANDMARKET PROPERTY SERVICES, a DTI-registered sole
