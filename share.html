@@ -350,6 +350,32 @@
       fill: #fff;
     }
 
+    /* Nearby landmarks */
+    .nearby-list { display: grid; gap: 0.6rem; }
+    .nearby-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+    .nearby-item:first-child { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .nearby-type {
+      flex-shrink: 0;
+      min-width: 72px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #16a34a;
+    }
+    .nearby-name { flex: 1; font-weight: 600; }
+    .nearby-dist { flex-shrink: 0; color: #6b7280; font-size: 0.9rem; white-space: nowrap; }
+    .nearby-note { margin-top: 0.75rem; font-size: 0.8rem; color: #6b7280; }
+
     /* Gallery */
     .gallery-section { background: #f9fafb; }
     .gallery-grid {
@@ -857,6 +883,16 @@
         featuresHtml += '</div></section>';
       }
 
+      // Build nearby landmarks (nearest first)
+      var nearbyHtml = '';
+      if (listing.nearby && listing.nearby.length) {
+        nearbyHtml = '<section class="section"><h2 class="section-title">What\'s Nearby</h2><div class="nearby-list">';
+        listing.nearby.forEach(function(p) {
+          nearbyHtml += '<div class="nearby-item"><span class="nearby-type">' + esc(p.type) + '</span><span class="nearby-name">' + esc(p.name) + '</span><span class="nearby-dist">' + esc(p.distance) + '</span></div>';
+        });
+        nearbyHtml += '</div><p class="nearby-note">Approximate straight-line distances. Actual travel distance may be longer.</p></section>';
+      }
+
       // Build gallery
       var galleryHtml = '';
       if (photos.length > 0) {
@@ -931,6 +967,9 @@
 
       // Features
       html += featuresHtml;
+
+      // Nearby
+      html += nearbyHtml;
 
       // Gallery
       html += galleryHtml;
