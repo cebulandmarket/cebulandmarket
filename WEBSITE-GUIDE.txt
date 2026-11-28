@@ -113,7 +113,7 @@ IMPORTANT: Never delete the photos from GitHub — keep them forever
   (Go to GitHub > Settings > Developer Settings > Personal Access Tokens)
 - DTI Registration expires February 12, 2031 — renew before that
 - GCash for payments: 0968 751 2330 (display as "CebuLandMarket")
-- Listing fee: P100 per property
+- Listing fee: none (free to list, removed 2026-11-28)
 - Platform fee: 1% (added automatically by website, not stored in data)
 - Never delete photos from GitHub
 - Admin analytics panel: add ?admin=clm2025 to any page URL

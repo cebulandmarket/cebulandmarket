@@ -30,17 +30,11 @@ channels, and to facilitate introductions to interested buyers.
 
 ## 2. Listing Fee
 
-2.1. The Seller pays a **one-time listing fee of ₱100** via GCash to
-**0968 751 2330 (account name: CebuLandMarket)** before the Property is
-published.
+2.1. There is **no listing fee**. Listing the Property on CLM is free of
+charge.
 
-2.2. The listing fee covers intake and document verification (due
-diligence). It is **non-refundable once the listing is approved and
-published**.
-
-2.3. **Refund guarantee:** If CLM cannot approve the listing after
-document verification (e.g., title issues, incomplete papers), the
-Seller receives a **full ₱100 refund**.
+2.2. Intake and document verification (due diligence) are provided at
+no upfront cost to the Seller.
 
 ## 3. Document Verification (Due Diligence)
 
@@ -102,7 +96,7 @@ and providing access for viewings.
 
 CLM offers an **optional** title transfer and paperwork processing
 service for a separate fee of **₱50,000**, paid by the Seller directly,
-independent of the listing fee and platform fee. This service is
+independent of the platform fee. This service is
 elected at the Seller's discretion and is not required to list.
 
 ## 9. No Guarantee of Sale
@@ -114,8 +108,8 @@ within any particular timeframe or at any particular price.
 ## 10. Misrepresentation
 
 Submission of falsified documents or materially false information
-results in **immediate delisting, forfeiture of the listing fee, and
-possible civil or criminal action**. The Seller indemnifies CLM against
+results in **immediate delisting and possible civil or criminal
+action**. The Seller indemnifies CLM against
 any claim arising from the Seller's misrepresentation.
 
 ## 11. Liability
