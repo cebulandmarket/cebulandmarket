@@ -364,6 +364,33 @@
     </div>
   </section>
 
+  <!-- Install demo (animated phone walkthrough) -->
+  <section class="section install-demo-section" id="installDemo">
+    <div class="container">
+      <iframe id="installDemoFrame" title="How to install CebuLandMarket on your phone" style="width:100%; height:760px; border:0; display:block;" loading="lazy"></iframe>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var section = document.getElementById('installDemo');
+      // The demo shows this homepage inside its phone. Never load the demo inside a frame, or it would repeat forever.
+      if (window.self !== window.top) { section.style.display = 'none'; return; }
+      var frame = document.getElementById('installDemoFrame');
+      function fit() {
+        try {
+          var doc = frame.contentDocument;
+          if (doc && doc.body) frame.style.height = doc.documentElement.scrollHeight + 'px';
+        } catch (e) {}
+      }
+      frame.addEventListener('load', function () {
+        fit();
+        try { if (window.ResizeObserver) new ResizeObserver(fit).observe(frame.contentDocument.body); } catch (e) {}
+      });
+      window.addEventListener('resize', fit);
+      frame.src = 'install-demo.html?embed=1';
+    })();
+  </script>
+
   <!-- Featured Listings -->
   <section class="section">
     <div class="container">

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install CebuLandMarket — phone demo</title>
+  <style>
+    :root {
+      --sea: #d7e7ee;
+      --green: #0e7c4a;
+      --green-deep: #084e30;
+      --ink: #1c2430;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 70% 0%, rgba(255,255,255,0.7), transparent 60%),
+        var(--sea);
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .lead { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.5; max-width: 38rem; }
+    .switch { display: flex; gap: 8px; margin-bottom: 18px; }
+    .switch button, .controls button {
+      border: 1px solid #b7c9c2;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch button[aria-pressed="true"], .controls button.play {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .dots { display: flex; gap: 6px; margin: 18px 0 8px; }
+    .dots span { width: 28px; height: 4px; border-radius: 99px; background: #c5d5dc; }
+    .dots span.on { background: var(--green-deep); }
+    .controls { display: flex; gap: 8px; margin-top: 16px; }
+    .note { margin-top: 18px; color: #3d4c46; font-size: 0.92rem; line-height: 1.45; }
+
+    .stage { display: flex; justify-content: center; }
+    .phone {
+      width: 340px;
+      height: 700px;
+      background: #111;
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: 0 30px 70px rgba(16, 40, 32, 0.28), inset 0 0 0 2px #2a2a2a;
+      position: relative;
+    }
+    .screen {
+      position: relative;
+      height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .island {
+      position: absolute;
+      z-index: 8;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 22px;
+      background: #000;
+      border-radius: 20px;
+    }
+    .status {
+      position: absolute;
+      z-index: 7;
+      top: 0; left: 0; right: 0;
+      height: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 18px 4px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .status.dark { color: #111; text-shadow: 0 0 6px #fff, 0 0 6px #fff; }
+    iframe.site {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #d7e7ee;
+    }
+    .safari-bar, .chrome-bar, .sheet, .add-sheet, .home, .install-dialog, .chrome-menu {
+      position: absolute;
+      z-index: 5;
+    }
+    .safari-bar {
+      left: 10px; right: 10px; bottom: 10px;
+      height: 58px;
+      background: rgba(248,248,248,0.94);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .safari-bar button, .chrome-bar button {
+      width: 36px; height: 36px;
+      border: 0; background: transparent;
+      border-radius: 10px;
+      display: grid; place-items: center;
+    }
+    .safari-bar button.hot, .chrome-bar button.hot, .row.hot, .add-btn.hot, .dialog button.hot, .chrome-menu div.hot {
+      outline: 3px solid #0e7c4a;
+      background: rgba(14,124,74,0.12);
+    }
+    .rows .row.hot { outline: none; box-shadow: inset 0 0 0 3px #0e7c4a; }
+    .url-pill {
+      position: absolute;
+      z-index: 6;
+      left: 16px; right: 16px; bottom: 76px;
+      background: #fff;
+      border-radius: 12px;
+      text-align: center;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #222;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .url-pill strong { font-weight: 650; }
+    .chrome-bar {
+      top: 0; left: 0; right: 0;
+      height: 84px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 34px 8px 0 12px;
+      border-bottom: 1px solid #e6e6e6;
+    }
+    .chrome-bar .omni {
+      flex: 1;
+      background: #f1f3f4;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .sheet {
+      left: 0; right: 0; bottom: 0;
+      background: #f2f2f7;
+      border-radius: 18px 18px 32px 32px;
+      padding: 8px 12px 22px;
+      transform: translateY(110%);
+      transition: transform 0.45s ease;
+    }
+    .sheet.show { transform: translateY(0); }
+    .grab { width: 36px; height: 4px; border-radius: 4px; background: #c7c7cc; margin: 4px auto 10px; }
+    .apps { display: flex; gap: 10px; overflow: hidden; margin-bottom: 10px; }
+    .app-bubble { width: 58px; text-align: center; font-size: 10px; color: #333; }
+    .app-bubble i {
+      display: grid; place-items: center;
+      width: 48px; height: 48px; margin: 0 auto 4px;
+      border-radius: 14px; background: #fff; font-style: normal; font-weight: 700;
+    }
+    .rows {
+      position: relative;
+      background: #fff;
+      border-radius: 14px;
+      max-height: 148px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .rows::-webkit-scrollbar { display: none; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      border-top: 1px solid #eee;
+      font-size: 15px;
+    }
+    .row:first-child { border-top: 0; }
+    .add-sheet {
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: none;
+      align-items: flex-end;
+    }
+    .add-sheet.show { display: flex; }
+    .add-card {
+      width: 100%;
+      background: #f7f7f8;
+      border-radius: 18px 18px 32px 32px;
+      padding: 12px 16px 28px;
+    }
+    .add-top { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+    .add-top span { color: #0a84ff; }
+    .add-btn {
+      border: 0; background: transparent; color: #0a84ff;
+      font-weight: 700; font-size: 16px; border-radius: 8px; padding: 4px 8px;
+    }
+    .add-preview {
+      margin-top: 18px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .add-preview img { width: 58px; height: 58px; border-radius: 14px; }
+    .add-preview b { display: block; font-size: 16px; }
+    .add-preview small { color: #666; }
+    .home {
+      inset: 0;
+      display: none;
+      background:
+        linear-gradient(180deg, rgba(8,40,28,0.25), rgba(8,40,28,0.05)),
+        url("videos/hero-poster.jpg") center/cover;
+    }
+    .home.show { display: block; }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 8px;
+      padding: 64px 16px 0;
+    }
+    .tile { text-align: center; color: #fff; font-size: 11px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+    .tile .sq {
+      width: 58px; height: 58px; margin: 0 auto 4px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.85);
+    }
+    .tile img { width: 58px; height: 58px; border-radius: 14px; display: block; margin: 0 auto 4px; }
+    .tile.hot img { outline: 3px solid #fff; outline-offset: 3px; }
+    .chrome-menu, .install-dialog { display: none; }
+    .chrome-menu.show, .install-dialog.show { display: block; }
+    .chrome-menu {
+      top: 84px; right: 8px;
+      width: 230px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .chrome-menu div { padding: 12px 14px; border-top: 1px solid #eee; font-size: 14px; }
+    .chrome-menu div:first-child { border-top: 0; }
+    .install-dialog {
+      left: 18px; right: 18px; top: 180px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+    .install-dialog img { width: 42px; height: 42px; border-radius: 10px; vertical-align: middle; margin-right: 8px; }
+    .install-dialog p { margin: 8px 0 14px; color: #444; font-size: 14px; }
+    .install-dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .install-dialog button {
+      border: 0; background: transparent; color: #0b57d0;
+      font-weight: 700; border-radius: 8px; padding: 8px 10px;
+    }
+    .finger {
+      position: absolute;
+      z-index: 9;
+      width: 26px; height: 26px;
+      margin-left: -13px; margin-top: -13px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.82);
+      border: 2px solid #084e30;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28), 0 0 0 5px rgba(14,124,74,0.22);
+      transition: left 0.45s ease, top 0.45s ease, transform 0.15s ease, opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .finger.tap { transform: scale(0.82); }
+    .finger.hide { opacity: 0; }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; justify-items: center; }
+      .phone { transform: scale(0.92); transform-origin: top center; }
+    }
+    html.embed body { background: transparent; min-height: 0; }
+    html.embed .wrap { padding: 8px 0 8px; }
+  </style>
+<script>/* embed-mode */if (/[?&]embed=1/.test(location.search)) document.documentElement.className += " embed";</script>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <p class="kicker" id="kicker">Step 1 of 5 · iPhone</p>
+      <h1 id="title">Open the site in Safari</h1>
+      <p class="lead" id="lead">Open <strong>cebulandmarket.com</strong> in <strong>Safari</strong>. Not Chrome, and not the Facebook browser.</p>
+      <div class="switch">
+        <button type="button" id="iphoneBtn" aria-pressed="true">iPhone</button>
+        <button type="button" id="androidBtn" aria-pressed="false">Android</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous step">←</button>
+        <button type="button" id="pause" class="play">Pause</button>
+        <button type="button" id="next" aria-label="Next step">→</button>
+      </div>
+      <p class="note">These are the same steps as the Install page. The name on the icon is CebuLandMarket. The address is cebulandmarket.com.</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="screen" id="screen">
+          <div class="island"></div>
+          <div class="status" id="status"><span>9:41</span><span>5G</span></div>
+          <iframe class="site" id="site" title="CebuLandMarket" src="index.html?logo=line"></iframe>
+
+          <div class="url-pill safari-only" id="safariUrl"><strong>cebulandmarket.com</strong></div>
+          <div class="safari-bar safari-only" id="safariBar">
+            <button type="button" aria-label="Back">‹</button>
+            <button type="button" aria-label="Forward">›</button>
+            <button type="button" id="shareBtn" aria-label="Share">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 13V2"/><path d="M5 6l4-4 4 4"/><path d="M3 9.5V18a1.5 1.5 0 001.5 1.5h9A1.5 1.5 0 0015 18V9.5"/></svg>
+            </button>
+            <button type="button" aria-label="Bookmarks">▢</button>
+            <button type="button" aria-label="Tabs">▢</button>
+          </div>
+
+          <div class="chrome-bar chrome-only" id="chromeBar" hidden>
+            <div class="omni">cebulandmarket.com</div>
+            <button type="button" id="dotsBtn" aria-label="Chrome menu" style="font-size:22px; font-weight:700; color:#222;">⋮</button>
+          </div>
+
+          <div class="sheet" id="sheet">
+            <div class="grab"></div>
+            <div class="apps">
+              <div class="app-bubble"><i>A</i>AirDrop</div>
+              <div class="app-bubble"><i>M</i>Messages</div>
+              <div class="app-bubble"><i>✉</i>Mail</div>
+              <div class="app-bubble"><i>N</i>Notes</div>
+            </div>
+            <div class="rows" id="shareRows">
+              <div class="row">Copy</div>
+              <div class="row">Add to Reading List</div>
+              <div class="row">Add Bookmark</div>
+              <div class="row">Add to Favorites</div>
+              <div class="row">Find on Page</div>
+              <div class="row" id="addRow">Add to Home Screen</div>
+            </div>
+          </div>
+
+          <div class="add-sheet" id="addSheet">
+            <div class="add-card">
+              <div class="add-top">
+                <span>Cancel</span>
+                <b>Add to Home Screen</b>
+                <button type="button" class="add-btn" id="addBtn">Add</button>
+              </div>
+              <div class="add-preview">
+                <img src="images/icon-192.png" alt="CebuLandMarket icon">
+                <div>
+                  <b>CebuLandMarket</b>
+                  <small>cebulandmarket.com</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chrome-menu" id="chromeMenu">
+            <div>New tab</div>
+            <div id="installRow">Install app</div>
+            <div>Add to Home screen</div>
+            <div>Share…</div>
+          </div>
+          <div class="install-dialog" id="installDialog">
+            <div><img src="images/icon-192.png" alt=""> <b>Install app</b></div>
+            <p>CebuLandMarket<br>cebulandmarket.com</p>
+            <div class="actions">
+              <button type="button">Cancel</button>
+              <button type="button" id="installConfirm">Install</button>
+            </div>
+          </div>
+
+          <div class="home" id="home">
+            <div class="icon-grid">
+              <div class="tile"><div class="sq" style="background:#8ec5ff"></div>Photos</div>
+              <div class="tile"><div class="sq" style="background:#ffe08a"></div>Notes</div>
+              <div class="tile" id="clmIcon"><img src="images/icon-192.png" alt=""><span>CebuLandMarket</span></div>
+              <div class="tile"><div class="sq" style="background:#c9f2d4"></div>Maps</div>
+            </div>
+          </div>
+          <div class="finger" id="finger"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var iphone = [
+      { k: "Open the site in Safari", t: "Open <strong>cebulandmarket.com</strong> in <strong>Safari</strong>. Not Chrome, and not the Facebook browser.", scene: "site", hot: null },
+      { k: "Tap the Share button", t: "Tap the <strong>Share button</strong> — the square with an arrow pointing up — at the bottom of the screen.", scene: "site", hot: "shareBtn" },
+      { k: "Tap Add to Home Screen", t: "Scroll down and tap <strong>Add to Home Screen</strong>.", scene: "sheet", hot: "addRow" },
+      { k: "Tap Add", t: "Tap <strong>Add</strong> in the top-right corner.", scene: "add", hot: "addBtn" },
+      { k: "It’s on your home screen", t: "Done. <strong>CebuLandMarket</strong> is now on your home screen. One tap opens it.", scene: "home", hot: "clmIcon" }
+    ];
+    var android = [
+      { k: "Open the site in Chrome", t: "Open <strong>cebulandmarket.com</strong> in <strong>Chrome</strong>.", scene: "chrome", hot: null },
+      { k: "Tap the three dots", t: "Tap the <strong>three dots menu</strong> in the top-right corner.", scene: "chrome", hot: "dotsBtn" },
+      { k: "Tap Install app", t: "Tap <strong>Install app</strong>. On some phones this says <strong>Add to Home screen</strong>.", scene: "menu", hot: "installRow" },
+      { k: "Tap Install", t: "Tap <strong>Install</strong> to confirm.", scene: "dialog", hot: "installConfirm" },
+      { k: "It’s on your home screen", t: "Done. <strong>CebuLandMarket</strong> is now on your home screen.", scene: "home", hot: "clmIcon" }
+    ];
+
+    var mode = "iphone";
+    var step = 0;
+    var playing = true;
+    var timer = null;
+    var finger = document.getElementById("finger");
+    var fingerTimer = null;
+    var scrollTimer = null;
+
+    function steps() { return mode === "iphone" ? iphone : android; }
+
+    function placeFinger(hotId) {
+      if (fingerTimer) clearTimeout(fingerTimer);
+      var hot = hotId ? document.getElementById(hotId) : null;
+      if (!hot) {
+        finger.classList.add("hide");
+        return;
+      }
+      var target = hot.querySelector("img") || hot;
+      var screen = document.getElementById("screen").getBoundingClientRect();
+      var box = target.getBoundingClientRect();
+      var x = (box.left + box.width / 2) - screen.left;
+      var y = (box.top + box.height / 2) - screen.top;
+      if (hotId === "dotsBtn") y += 26;
+      else if (box.width < 96) y += 14;
+      finger.classList.remove("hide");
+      finger.style.left = (x / screen.width * 100) + "%";
+      finger.style.top = (y / screen.height * 100) + "%";
+      finger.classList.remove("tap");
+      fingerTimer = setTimeout(function() { finger.classList.add("tap"); }, 650);
+    }
+
+    function clearHot() {
+      document.querySelectorAll(".hot").forEach(function(el) { el.classList.remove("hot"); });
+    }
+
+    function show(i) {
+      var list = steps();
+      step = (i + list.length) % list.length;
+      var s = list[step];
+      document.getElementById("kicker").textContent = "Step " + (step + 1) + " of " + list.length + " · " + (mode === "iphone" ? "iPhone" : "Android");
+      document.getElementById("title").textContent = s.k;
+      document.getElementById("lead").innerHTML = s.t;
+      var dots = document.getElementById("dots");
+      dots.innerHTML = "";
+      list.forEach(function(_, n) {
+        var dot = document.createElement("span");
+        if (n === step) dot.className = "on";
+        dots.appendChild(dot);
+      });
+
+      var safari = mode === "iphone";
+      document.querySelectorAll(".safari-only").forEach(function(el) { el.hidden = !safari; });
+      var chromeOn = !safari && s.scene !== "home";
+      var safariOn = safari && s.scene !== "home";
+      document.getElementById("chromeBar").hidden = !chromeOn;
+      var site = document.getElementById("site");
+      site.style.display = s.scene === "home" ? "none" : "block";
+      var top = chromeOn ? 84 : (safariOn ? 46 : 0);
+      site.style.top = top + "px";
+      site.style.height = top ? "calc(100% - " + top + "px)" : "100%";
+      document.getElementById("status").classList.toggle("dark", s.scene !== "home");
+
+      document.getElementById("sheet").classList.toggle("show", s.scene === "sheet");
+      document.getElementById("addSheet").classList.toggle("show", s.scene === "add");
+      document.getElementById("chromeMenu").classList.toggle("show", s.scene === "menu");
+      document.getElementById("installDialog").classList.toggle("show", s.scene === "dialog");
+      document.getElementById("home").classList.toggle("show", s.scene === "home");
+      document.getElementById("safariUrl").style.display = safari && (s.scene === "site") ? "block" : "none";
+      document.getElementById("safariBar").style.display = safari && s.scene !== "home" && s.scene !== "add" ? "flex" : "none";
+
+      clearHot();
+      if (s.hot) {
+        var hot = document.getElementById(s.hot);
+        if (hot) hot.classList.add("hot");
+      }
+
+      var shareRows = document.getElementById("shareRows");
+      if (scrollTimer) clearTimeout(scrollTimer);
+      if (s.scene === "sheet") {
+        shareRows.scrollTop = 0;
+        finger.classList.add("hide");
+        scrollTimer = setTimeout(function() {
+          if (steps()[step].scene !== "sheet") return;
+          var row = document.getElementById("addRow");
+          shareRows.scrollTo({ top: Math.max(0, row.offsetTop - 6), behavior: "smooth" });
+          scrollTimer = setTimeout(function() {
+            if (steps()[step].scene !== "sheet") return;
+            placeFinger("addRow");
+          }, 480);
+        }, 420);
+      } else {
+        shareRows.scrollTop = 0;
+        placeFinger(s.hot);
+      }
+    }
+
+    function tick() {
+      if (timer) clearInterval(timer);
+      if (!playing) return;
+      timer = setInterval(function() { show(step + 1); }, 3200);
+    }
+
+    document.getElementById("next").onclick = function() { show(step + 1); tick(); };
+    document.getElementById("prev").onclick = function() { show(step - 1); tick(); };
+    document.getElementById("pause").onclick = function() {
+      playing = !playing;
+      this.textContent = playing ? "Pause" : "Play";
+      this.classList.toggle("play", playing);
+      tick();
+    };
+    document.getElementById("iphoneBtn").onclick = function() {
+      mode = "iphone";
+      this.setAttribute("aria-pressed", "true");
+      document.getElementById("androidBtn").setAttribute("aria-pressed", "false");
+      show(0); tick();
+    };
+    document.getElementById("androidBtn").onclick = function() {
+      mode = "android";
+      this.setAttribute("aria-pressed", "true");
+      document.getElementById("iphoneBtn").setAttribute("aria-pressed", "false");
+      show(0); tick();
+    };
+
+    var params = new URLSearchParams(location.search);
+    if (params.get("phone") === "android") mode = "android";
+    if (params.get("play") === "0") playing = false;
+    document.getElementById("iphoneBtn").setAttribute("aria-pressed", mode === "iphone" ? "true" : "false");
+    document.getElementById("androidBtn").setAttribute("aria-pressed", mode === "android" ? "true" : "false");
+    document.getElementById("pause").textContent = playing ? "Pause" : "Play";
+    document.getElementById("pause").classList.toggle("play", playing);
+    show(parseInt(params.get("step") || "0", 10) || 0);
+    tick();
+  </script>
+</body>
+</html>
