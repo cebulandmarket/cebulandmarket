@@ -2,7 +2,7 @@
    Words, prices, photos, and forms stay as they are.
    This file is not on cebulandmarket.com until it is published. */
 
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap");
 
 :root {
   --ink: #17211c;
@@ -1008,3 +1008,43 @@ body:has(#pageContent) .contact-btn {
 
 /* Real brand logos on the floating contact buttons */
 .float-btn svg { width: 24px; height: 24px; fill: #fff; display: block; }
+
+/* ---------- Logo lockup: house above "Land", gold rule under (2026-11-29) ---------- */
+.header .navbar .logo {
+  display: inline-flex !important;
+  align-items: flex-end !important;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  font-weight: 600 !important;
+  font-size: 1.95rem !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.01em !important;
+  color: #084e30 !important;
+  -webkit-text-fill-color: #084e30 !important;
+  padding-bottom: 5px !important;
+  border-bottom: 2px solid #c6a15b !important;
+  text-decoration: none !important;
+}
+.header .navbar .logo span { color: #084e30 !important; -webkit-text-fill-color: #084e30 !important; }
+.header .navbar .logo .land-wrap {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin: 0 1px !important;
+  vertical-align: baseline !important;
+}
+.header .navbar .logo .land-house {
+  display: block !important;
+  width: 0.78em !important;
+  height: auto !important;
+  margin-bottom: -0.12em !important;
+}
+.header .navbar .logo .land-wrap > span:last-child {
+  color: #0e7c4a !important;
+  -webkit-text-fill-color: #0e7c4a !important;
+  background: none !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+}
+@media (max-width: 600px) {
+  .header .navbar .logo { font-size: 1.6rem !important; }
+}
