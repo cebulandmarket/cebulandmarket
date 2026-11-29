@@ -70,7 +70,7 @@ y = 420
 
 # Features
 features = [
-    ("$", "List for only P500 — Full refund if not approved"),
+    ("$", "Listing is FREE — No listing fee"),
     ("i", "Documents verified before posting"),
     ("=", "Direct from owners — No middlemen"),
     ("v", "Listing stays active until sold"),
@@ -112,6 +112,6 @@ cw = draw.textlength(contact, font=font_contact)
 draw.text((W - x_pad - cw, y + 10), contact, fill=(200, 230, 201), font=font_contact)
 
 # Save
-out_path = os.path.expanduser("~/Desktop/cebulandmarket-promo.jpg")
+out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images", "cebulandmarket-promo.jpg")
 img.save(out_path, "JPEG", quality=95)
 print(f"Saved to {out_path}")
