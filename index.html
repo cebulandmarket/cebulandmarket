@@ -118,15 +118,18 @@
     .fold-section { background: transparent; padding: 12px 0 32px; }
     .fold-section .fold-title { color: #084e30 !important; }
     .fold-section .fold-lang > p:first-child { color: #1c2430 !important; }
-    .fold-section .fold-lang > div[style*="166534"] { background: #084e30 !important; border-radius: 12px !important; }
+    .fold-section .fold-lang > div[style*="166534"] { background: var(--palm-deep, #0a5c36) !important; border-radius: 0 !important; }
     .fold-section .click-hint { margin: 0 0 8px; text-align: center; color: #0e7c4a; font-weight: 700; font-size: 0.95rem; }
     .fold-section .sheets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .fold-section .fold { display: contents; }
-    .fold-section .fold-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; background: #0e7c4a; color: #fff; border: 2px solid #0e7c4a; border-radius: 25px; box-shadow: 0 2px 8px rgba(14,124,74,0.35); font: inherit; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; padding: 12px 8px; cursor: pointer; }
+    .fold-section .fold-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; background: var(--sheet, #f4fafc); color: var(--ink, #17211c); border: 1px solid var(--line, #b5ced8); border-radius: 0; box-shadow: none; font: inherit; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; padding: 12px 8px; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .fold-section .fold-btn::after { content: "\25BE"; font-size: 0.8rem; line-height: 1; }
-    .fold-section .fold-btn:hover, .fold-section .fold.open .fold-btn { background: #fff; color: #0e7c4a; }
+    .fold-section .fold-btn:hover { border-color: var(--ink, #17211c); }
+    .fold-section .fold.open .fold-btn { background: var(--ink, #17211c); color: var(--sheet, #f4fafc); border-color: var(--ink, #17211c); }
     .fold-section .fold.open .fold-btn::after { content: "\25B4"; }
-    .fold-section .fold-body { display: none; grid-column: 1 / -1; order: 2; background: #fff; border: 1px solid #e2ebe5; border-left: 4px solid #0e7c4a; border-radius: 12px; box-shadow: 0 8px 20px rgba(8,50,30,0.04); padding: 16px 18px; }
+    .fold-section #langToggle { background: var(--ink, #17211c) !important; color: var(--sheet, #f4fafc) !important; border: 1px solid var(--ink, #17211c) !important; border-radius: 0 !important; box-shadow: none !important; }
+    .fold-section .click-hint { color: var(--muted, #5c675f) !important; }
+    .fold-section .fold-body { display: none; grid-column: 1 / -1; order: 2; background: var(--sheet, #f4fafc); border: 1px solid var(--line, #b5ced8); border-left: 4px solid var(--palm, #0e7c4a); border-radius: 0; box-shadow: none; padding: 16px 18px; }
     .fold-section .fold.open .fold-body { display: block; }
     .fold-section .keep { margin: 0 0 8px; font-weight: 700; color: #084e30; }
     .fold-section .fold-body ul, .fold-section .fold-body li { margin: 0; color: #1c2430; line-height: 1.6; }
@@ -134,7 +137,7 @@
     .fold-section .fold-body p { line-height: 1.6; }
     .fold-section .fold.red .fold-body { border-left-color: #b42318; }
     .fold-section .fold.red .keep { color: #b42318; }
-    .fold-section .fold.gold .fold-body { background: #fffdf6; border: 1px solid #ead7a2; border-left: 4px solid #c6a15b; }
+    .fold-section .fold.gold .fold-body { background: #fffdf6; border: 1px solid #ead7a2; border-left: 4px solid #c6a15b; border-radius: 0; }
     .fold-section .fold.gold .keep, .fold-section .fold.gold .fold-body p { color: #1c2430; }
     @media (max-width: 560px) { .fold-section .sheets { grid-template-columns: repeat(3, 1fr); } .fold-section .fold-btn { font-size: 0.9rem; padding: 11px 6px; line-height: 1.2; } }
     .fold-section .fold-body strong[style*="background"], .fold-section .fold-body span[style*="background"] { background: #fff3c4 !important; border-radius: 4px; }
