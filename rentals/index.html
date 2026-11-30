@@ -28,6 +28,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="canonical" href="https://cebulandmarket.com/rentals/">
   <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/v2.css?v=1">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#7B1FA2">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,7 +77,7 @@
   <!-- Header -->
   <header class="header">
     <nav class="navbar container">
-      <a href="index.html" class="logo">Cebu<span class="land-wrap"><span class="land-icon">&#127968;</span><span>Rent</span></span>Market</a>
+      <a href="index.html" class="logo">Cebu<span class="land-wrap"><img class="land-house" src="images/logo-house.svg" alt="" width="68" height="54"><span>Rent</span></span>Market</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="listings.html">Rentals</a></li>
@@ -91,7 +92,7 @@
     </nav>
   </header>
 
-  <!-- Hero Slideshow -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-slideshow">
       <div class="hero-slide active">
@@ -100,36 +101,12 @@
           <p>Houses, condos, apartments, rooms for rent. All checked by our team before posting.</p>
         </div>
       </div>
-      <div class="hero-slide">
-        <div class="container">
-          <h1>List Your Rental — FREE</h1>
-          <p>Have a place for rent? Post it here for free. We only earn when a deal is made.</p>
-        </div>
-      </div>
-      <div class="hero-slide">
-        <div class="container">
-          <h1>Verified &amp; Legit Listings</h1>
-          <p>We check every listing before it goes live. No scams, no fake posts.</p>
-        </div>
-      </div>
-      <div class="hero-slide">
-        <div class="container">
-          <h1>Works Offline</h1>
-          <p>Install the app on your phone. Browse rentals even without internet.</p>
-        </div>
-      </div>
     </div>
     <div class="container">
       <div class="hero-buttons">
         <a href="listings.html" class="btn btn-outline" style="color:#fff; border-color:#fff; background:var(--accent);">Browse Rentals</a>
         <a href="list.html" class="btn btn-outline" style="color:#fff; border-color:#fff;">List For Rent</a>
       </div>
-    </div>
-    <div class="hero-dots">
-      <button class="hero-dot active" aria-label="Slide 1"></button>
-      <button class="hero-dot" aria-label="Slide 2"></button>
-      <button class="hero-dot" aria-label="Slide 3"></button>
-      <button class="hero-dot" aria-label="Slide 4"></button>
     </div>
   </section>
 
@@ -593,41 +570,6 @@
   <script src="data/rentals.js" defer></script>
   <script src="js/listings.js" defer></script>
   <script src="js/analytics.js" defer></script>
-  <script>
-    // Hero Slideshow
-    (function() {
-      var slides = document.querySelectorAll('.hero-slide');
-      var dots = document.querySelectorAll('.hero-dot');
-      var current = 0;
-      var timer;
-
-      function goTo(index) {
-        slides[current].classList.remove('active');
-        dots[current].classList.remove('active');
-        current = index;
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
-      }
-
-      function next() {
-        goTo((current + 1) % slides.length);
-      }
-
-      function startTimer() {
-        timer = setInterval(next, 5000);
-      }
-
-      dots.forEach(function(dot, i) {
-        dot.addEventListener('click', function() {
-          clearInterval(timer);
-          goTo(i);
-          startTimer();
-        });
-      });
-
-      if (slides.length > 1) startTimer();
-    })();
-  </script>
   <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }</script>
 </body>
 </html>
