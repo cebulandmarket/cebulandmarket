@@ -1,4 +1,4 @@
-var CACHE_VERSION = 'clm-v81';
+var CACHE_VERSION = 'clm-v82';
 var STATIC_CACHE = CACHE_VERSION + '-static';
 var PAGES_CACHE = CACHE_VERSION + '-pages';
 

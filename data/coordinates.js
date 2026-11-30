@@ -38,5 +38,6 @@ var LISTING_COORDINATES = {
   "26": { lat: 10.324619, lng: 123.8714144 }, // Monterrazas de Cebu (North Ridge, Block 19 Lot 17), Guadalupe — jittered
   "27": { lat: 10.3744849, lng: 123.9179152 }, // Maryville Subdivision, Talamban
   "28": { lat: 10.3678, lng: 123.8316 }, // Brgy. Bonbon, Cebu City
-  "29": { lat: 10.3598, lng: 123.9168 } // Ylaya, Talamban (house near Tintay terminal) — approximate
+  "29": { lat: 10.3598, lng: 123.9168 }, // Ylaya, Talamban (house near Tintay terminal) — approximate
+  "30": { lat: 10.3930, lng: 123.9480 } // Grand Terrace Subdivision, Casili, Consolacion — approximate
 };

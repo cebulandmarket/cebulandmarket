@@ -1227,5 +1227,47 @@ var LISTINGS_DATA = [
     },
     "story": "",
     "vision_items": ""
+  },
+  {
+    "id": "30",
+    "title": "3 Bedroom Townhouse for Assume in Grand Terrace, Casili, Consolacion",
+    "type": "house-and-lot",
+    "location": "consolacion",
+    "address": "Grand Terrace Subdivision, Casili, Consolacion, Cebu",
+    "lot_area": 50,
+    "floor_area": 69,
+    "price_per_sqm": null,
+    "total_price": 1500000,
+    "description": "Two-storey townhouse for assume inside Grand Terrace Subdivision, Casili, Consolacion, Cebu. 50 sqm lot with 69 sqm floor area: 3 bedrooms, 2 toilets and baths, 1 carport, living area, dining area, kitchen, and service area. The master bedroom has its own toilet and bath. Front balcony on the 2nd floor. The owner is moving closer to the city for their daughter's school, so they want to sell as soon as possible. Assume price is negotiable.\n\nNote: This is an assume-balance sale. The price shown is the assume price. The property also has a remaining bank loan balance of about ₱1,193,000, which the buyer will take over.",
+    "features": "3 Bedrooms,2 Toilets & Baths,1 Carport,Living Area,Dining Area,Kitchen,Service Area,Master Bedroom with Own Toilet & Bath,2nd Floor Balcony,Inside a Subdivision,Assume Balance (Bank Loan ~₱1.193M),Price Negotiable,50 sqm Lot,69 sqm Floor Area",
+    "nearby": [{"name": "Ateneo de Cebu (Canduman, Mandaue)", "type": "School", "distance": "~3 km"}, {"name": "SM City Consolacion", "type": "Mall", "distance": "~4 km"}, {"name": "Gaisano Grand Mall Talamban", "type": "Mall", "distance": "~5 km"}, {"name": "Mactan–Cebu International Airport", "type": "Airport", "distance": "~12 km"}],
+    "photo_url": "images/consolacion-house-1.jpg",
+    "photo_urls": "images/consolacion-house-1.jpg,images/consolacion-house-2.jpg,images/consolacion-house-3.jpg,images/consolacion-house-4.jpg,images/consolacion-house-5.jpg,images/consolacion-house-6.jpg",
+    "map_url": "Grand Terrace Subdivision, Casili, Consolacion, Cebu, Philippines",
+    "video_url": "",
+    "messenger": "https://m.me/aCueRaCa68",
+    "viber": "639687512330",
+    "whatsapp": "639687512330",
+    "phone": "09687512330",
+    "owner_name": "CebuLandMarket",
+    "title_status": "For Assume (Bank Loan Balance ~₱1.193M)",
+    "status": "active",
+    "date_listed": "2026-11-30",
+    "verification": {
+      "code": "CLM-2026-C030",
+      "date": "2026-11-30",
+      "checks": {
+        "title_verified": false,
+        "tax_current": false,
+        "owner_confirmed": false,
+        "documents_complete": false,
+        "photos_authentic": false,
+        "no_encumbrance": false,
+        "boundary_clear": false,
+        "road_access": false
+      }
+    },
+    "story": "",
+    "vision_items": ""
   }
 ];
