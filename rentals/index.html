@@ -111,182 +111,256 @@
   </section>
 
   <!-- Bisaya Platform Explainer -->
-  <section style="background:#f3e8ff; padding:32px 0; border-bottom:1px solid #e9d5ff;">
+  <style>
+    .fold-section { background: transparent; padding: 12px 0 32px; }
+    .fold-section .fold-lang > p:first-child { color: #1c2430 !important; }
+    .fold-section .fold-lang > div[style*="581c87"] { border-radius: 0 !important; }
+    .fold-section .click-hint { margin: 0 0 8px; text-align: center; color: var(--muted, #5c675f); font-weight: 700; font-size: 0.95rem; }
+    .fold-section .sheets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .fold-section .fold { display: contents; }
+    .fold-section .fold-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; background: var(--sheet, #f4fafc); color: var(--ink, #17211c); border: 1px solid var(--line, #b5ced8); border-radius: 0; box-shadow: none; font: inherit; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; padding: 12px 8px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+    .fold-section .fold-btn::after { content: "\25BE"; font-size: 0.8rem; line-height: 1; }
+    .fold-section .fold-btn:hover { border-color: var(--ink, #17211c); }
+    .fold-section .fold.open .fold-btn { background: var(--ink, #17211c); color: var(--sheet, #f4fafc); border-color: var(--ink, #17211c); }
+    .fold-section .fold.open .fold-btn::after { content: "\25B4"; }
+    .fold-section #langToggle { background: var(--ink, #17211c) !important; color: var(--sheet, #f4fafc) !important; border: 1px solid var(--ink, #17211c) !important; border-radius: 0 !important; box-shadow: none !important; }
+    .fold-section .fold-body { display: none; grid-column: 1 / -1; order: 2; background: var(--sheet, #f4fafc); border: 1px solid var(--line, #b5ced8); border-left: 4px solid #7B1FA2; border-radius: 0; box-shadow: none; padding: 16px 18px; }
+    .fold-section .fold.open .fold-body { display: block; }
+    .fold-section .keep { margin: 0 0 8px; font-weight: 700; color: #581c87; }
+    .fold-section .fold-body ul, .fold-section .fold-body li { margin: 0; color: #1c2430; line-height: 1.6; }
+    .fold-section .fold-body ul { padding-left: 20px; }
+    .fold-section .fold-body p { line-height: 1.6; }
+    .fold-section .fold.red .fold-body { border-left-color: #b42318; }
+    .fold-section .fold.red .keep { color: #b42318; }
+    .fold-section .fold.gold .fold-body { background: #fffdf6; border: 1px solid #ead7a2; border-left: 4px solid #c6a15b; border-radius: 0; }
+    .fold-section .fold.gold .keep { color: #854d0e; }
+    @media (max-width: 560px) { .fold-section .sheets { grid-template-columns: repeat(3, 1fr); } .fold-section .fold-btn { font-size: 0.9rem; padding: 11px 6px; line-height: 1.2; } }
+  </style>
+  <section class="fold-section">
     <div class="container" style="max-width:720px;">
-      <p style="font-size:1.25rem; color:#581c87; font-weight:700; margin:0 0 12px 0; text-align:center;">Para sa mga Cebuano — Basaha ni ha!</p>
+      <p class="fold-title" style="font-size:1.25rem; color:#581c87; font-weight:700; margin:0 0 12px 0; text-align:center;">Para sa mga Cebuano — Basaha ni ha!</p>
       <div style="text-align:center; margin-bottom:16px;">
         <button id="langToggle" onclick="document.getElementById('bisayaContent').style.display=document.getElementById('bisayaContent').style.display==='none'?'block':'none';document.getElementById('englishContent').style.display=document.getElementById('englishContent').style.display==='none'?'block':'none';this.textContent=this.textContent==='Read in English'?'Basaha sa Bisaya':'Read in English';" style="background:#7B1FA2; color:#fff; border:2px solid #7B1FA2; padding:12px 28px; border-radius:25px; font-size:1rem; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(123,31,162,0.3); transition:all 0.2s;" onmouseover="this.style.background='#fff';this.style.color='#7B1FA2';" onmouseout="this.style.background='#7B1FA2';this.style.color='#fff';">Read in English</button>
       </div>
 
       <!-- Bisaya Version (Default) -->
-      <div id="bisayaContent">
+      <div id="bisayaContent" class="fold-lang">
         <p style="font-size:1rem; color:#6b21a8; margin:0 0 16px 0; line-height:1.7; text-align:center;">
           Ang CebuRentMarket kay <strong>platform ra</strong> — website ra ni siya kung asa ang mga landlord o tag-iya sa property magpost sa ilang balay, kwarto, condo, o apartment nga ipaabang. <strong>Dili mi real estate agent, dili mi broker, ug wala mi gina-charge nga hidden fees.</strong>
         </p>
         <div style="background:#581c87; color:#fff; border-radius:10px; padding:14px 20px; margin-bottom:16px; text-align:center; font-size:0.95rem; line-height:1.6;">
           &#127758; <strong>Worldwide ang among platform!</strong> Mga OFW, business people gawas sa Pilipinas, ug mga nangita ug rentahan sa Cebu — makakita ug maka-install sa CebuRentMarket bisan asa sa mundo. <a href="install.html" style="color:#fff; text-decoration:underline; font-weight:700;">Click here to Install</a>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">Kung ikaw ang mangita ug abangan (Tenant):</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li>Libre ra ang pagtan-aw sa mga listings sa website</li>
-            <li>Kung naay property nga gusto nimo, <strong>mag-inquire sa among platform</strong></li>
-            <li>Among i-connect ka sa tag-iya pagkahuman sa imong inquiry</li>
-            <li>Pwede gyud ka movisita sa property mismo sa dili pa ka mo-rent — pero <strong>dili mi agent</strong>, dili mi mo-uban nimo sa pagtan-aw</li>
-            <li>Ikaw ug ang landlord ang mag-arrange sa terms directly — mo-apil ra mi para sa official rental agreement</li>
-            <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Kung ma-finalize na ang imong rental, maghatag ang CebuRentMarket ug signed rental agreement — mao ni ang imong legal protection as a tenant.</strong></li>
-            <li><strong style="color:#dc2626;">Pag-note:</strong> Kung mo-proceed ka ug rent nga wala mo-agi sa process sa CebuRentMarket, dili namo ma-guarantee ang imong protection ug dili namo mahatag ang rental agreement.</li>
-          </ul>
-        </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">Kung ikaw ang magpaabang (Landlord):</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li>Mag-submit lang sa imong property details sa among website</li>
-            <li>Kung approved, makita ang imong property sa libo-libo nga mga tenant online</li>
-            <li><strong>Worldwide ang reach!</strong> Mga OFW, business people gawas sa Pilipinas, ug mga nangita ug rentahan sa Cebu — makakita ug maka-install sa among platform bisan asa sila sa mundo</li>
-            <li>Ikaw ang mag-set sa imong kaugalingong presyo sa abang</li>
-            <li><strong style="background:#fef08a; padding:2px 6px; border-radius:4px;">I-check ang agreement sa dili pa ka mo-list sa imong property</strong></li>
-            <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Maghatag mi ug rental agreement — protektado ka legally gikan sa first day.</strong> Kung naay tenant na, i-notify ka namo para ma-finalize ang agreement.</li>
-            <li>Ang among platform fee <strong>kolektahon ra pagkahuman sa successful rental</strong> — wala kay bayad upfront.</li>
-          </ul>
-        </div>
-        <div style="background:#fefce8; border-radius:12px; padding:20px; margin-bottom:14px; border:2px solid #ca8a04;">
-          <p style="font-weight:700; color:#854d0e; margin:0 0 10px 0; font-size:1.05rem;">📋 EXAMPLE — Para masabtan nimo:</p>
-          <p style="color:#713f12; margin:0 0 8px 0; line-height:1.8;">Naa kay <strong>apartment nga ipaabang sa ₱8,000/month</strong>. Mao ni ang mahitabo:</p>
-          <ol style="margin:0; padding-left:20px; color:#713f12; line-height:2;">
-            <li>Mag-submit ka sa imong property sa CebuRentMarket — <strong>FREE, walay bayad</strong></li>
-            <li>Among i-verify ug i-post ang imong listing — makita sa libo-libo nga tenant</li>
-            <li>Naay tenant nga nag-inquire ug gusto mo-rent sa imong apartment</li>
-            <li>I-notify ka namo (CebuRentMarket) nga naay tenant na</li>
-            <li>Magbayad ka ug <strong>one-time platform fee nga ₱1,000</strong> via GCash</li>
-            <li>Among i-prepare ang <strong>rental agreement</strong> para protektado ka ug ang tenant</li>
-            <li>Done! Ikaw ug ang tenant mag-deal na directly — wala nay apil ang CebuRentMarket</li>
-          </ol>
-          <div style="background:#fff; border-radius:8px; padding:12px; margin-top:12px;">
-            <p style="margin:0; color:#854d0e; font-size:0.9rem; line-height:1.6;"><strong>Fee Table:</strong></p>
-            <p style="margin:4px 0 0; color:#713f12; font-size:0.85rem; line-height:1.8;">
-              Below ₱10K = <strong>₱1,000</strong> &nbsp;|&nbsp; ₱10K–₱18K = <strong>₱2,000</strong> &nbsp;|&nbsp; ₱18K–₱25K = <strong>₱3,000</strong> &nbsp;|&nbsp; ₱25K–₱40K = <strong>₱5,000</strong><br>
-              ₱40K–₱60K = <strong>₱8,000</strong> &nbsp;|&nbsp; ₱60K–₱80K = <strong>₱10,000</strong> &nbsp;|&nbsp; ₱80K+ = <strong>₱15,000</strong>
-            </p>
+        <p class="click-hint">Click a title &#9662;</p>
+        <div class="sheets">
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Tenant</button>
+          <div class="fold-body">
+            <p class="keep">Kung ikaw ang mangita ug abangan (Tenant):</p>
+            <ul>
+              <li>Libre ra ang pagtan-aw sa mga listings sa website</li>
+              <li>Kung naay property nga gusto nimo, <strong>mag-inquire sa among platform</strong></li>
+              <li>Among i-connect ka sa tag-iya pagkahuman sa imong inquiry</li>
+              <li>Pwede gyud ka movisita sa property mismo sa dili pa ka mo-rent — pero <strong>dili mi agent</strong>, dili mi mo-uban nimo sa pagtan-aw</li>
+              <li>Ikaw ug ang landlord ang mag-arrange sa terms directly — mo-apil ra mi para sa official rental agreement</li>
+              <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Kung ma-finalize na ang imong rental, maghatag ang CebuRentMarket ug signed rental agreement — mao ni ang imong legal protection as a tenant.</strong></li>
+              <li><strong style="color:#dc2626;">Pag-note:</strong> Kung mo-proceed ka ug rent nga wala mo-agi sa process sa CebuRentMarket, dili namo ma-guarantee ang imong protection ug dili namo mahatag ang rental agreement.</li>
+            </ul>
           </div>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #dc2626;">
-          <p style="font-weight:700; color:#dc2626; margin:0 0 8px 0;">Unsa ang wala namo ginabuhat:</p>
-          <ul style="margin:0; padding-left:20px; color:#555; line-height:1.8;">
-            <li><strong>Dili mi nag-cleaning</strong> sa property o unit</li>
-            <li><strong>Dili mi caretaker</strong> o magdumala sa property</li>
-            <li><strong>Dili mi magkolekta</strong> ug monthly rent — kamo na mag-arrange</li>
-            <li><strong>Dili mi mag-guarantee</strong> sa behaviour sa tenant pagkahuman sa move-in</li>
-            <li><strong>Dili mi mag-resolve</strong> ug away between landlord ug tenant</li>
-            <li><strong>Dili mi mag-inspect</strong> o mag-ocular visit sa property</li>
-            <li><strong>Dili mi mag-verify</strong> sa physical condition sa property</li>
-            <li><strong>Dili mi maghatag</strong> ug legal advice sa bisan kinsa</li>
-            <li><strong>Dili mi guarantor</strong> sa unpaid rent</li>
-            <li><strong>Dili mi mag-handle</strong> ug utility transfers o setup (tubig, kuryente, internet)</li>
-            <li><strong>Dili mi mag-renew</strong> ug contract automatically — kamo na mag-arrange sa renewal</li>
-          </ul>
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Landlord</button>
+          <div class="fold-body">
+            <p class="keep">Kung ikaw ang magpaabang (Landlord):</p>
+            <ul>
+              <li>Mag-submit lang sa imong property details sa among website</li>
+              <li>Kung approved, makita ang imong property sa libo-libo nga mga tenant online</li>
+              <li><strong>Worldwide ang reach!</strong> Mga OFW, business people gawas sa Pilipinas, ug mga nangita ug rentahan sa Cebu — makakita ug maka-install sa among platform bisan asa sila sa mundo</li>
+              <li>Ikaw ang mag-set sa imong kaugalingong presyo sa abang</li>
+              <li><strong style="background:#fef08a; padding:2px 6px; border-radius:4px;">I-check ang agreement sa dili pa ka mo-list sa imong property</strong></li>
+              <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Maghatag mi ug rental agreement — protektado ka legally gikan sa first day.</strong> Kung naay tenant na, i-notify ka namo para ma-finalize ang agreement.</li>
+              <li>Ang among platform fee <strong>kolektahon ra pagkahuman sa successful rental</strong> — wala kay bayad upfront.</li>
+            </ul>
+          </div>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">Tips para safe ka:</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li><strong>Moadto gyud ka sa property mismo</strong> sa dili pa mo-rent — para makita nimo sa imong kaugalingon</li>
-            <li>Kung mag-meet mo sa landlord, pwede ka magdala ug kauban</li>
-            <li>Ayaw gyud ug bayad kung wala pa ka kabisita sa unit ug wala pa ka sure</li>
-            <li>Tan-awa ang kontrata o lease agreement sa dili pa mo-sign</li>
-            <li>Klaro-ha kung pila ang deposit, advance, ug monthly rent</li>
-            <li>Pangutana kung naay utilities nga apil (tubig, kuryente, wifi)</li>
-            <li>Kuhai ug litrato ang unit sa dili pa ka mo-move in — para naa kay proof sa condition</li>
-            <li>Kung naa kay duda o pangutana, <strong>message ra namo — libre ra, tabangan ka namo</strong></li>
-          </ul>
+        <div class="fold gold">
+          <button class="fold-btn" type="button" aria-expanded="false">Example</button>
+          <div class="fold-body">
+            <p class="keep">📋 EXAMPLE — Para masabtan nimo:</p>
+            <p style="color:#713f12; margin:0 0 8px 0; line-height:1.8;">Naa kay <strong>apartment nga ipaabang sa ₱8,000/month</strong>. Mao ni ang mahitabo:</p>
+            <ol style="margin:0; padding-left:20px; color:#713f12; line-height:2;">
+              <li>Mag-submit ka sa imong property sa CebuRentMarket — <strong>FREE, walay bayad</strong></li>
+              <li>Among i-verify ug i-post ang imong listing — makita sa libo-libo nga tenant</li>
+              <li>Naay tenant nga nag-inquire ug gusto mo-rent sa imong apartment</li>
+              <li>I-notify ka namo (CebuRentMarket) nga naay tenant na</li>
+              <li>Magbayad ka ug <strong>one-time platform fee nga ₱1,000</strong> via GCash</li>
+              <li>Among i-prepare ang <strong>rental agreement</strong> para protektado ka ug ang tenant</li>
+              <li>Done! Ikaw ug ang tenant mag-deal na directly — wala nay apil ang CebuRentMarket</li>
+            </ol>
+            <div style="background:#fff; border-radius:8px; padding:12px; margin-top:12px;">
+              <p style="margin:0; color:#854d0e; font-size:0.9rem; line-height:1.6;"><strong>Fee Table:</strong></p>
+              <p style="margin:4px 0 0; color:#713f12; font-size:0.85rem; line-height:1.8;">
+                Below ₱10K = <strong>₱1,000</strong> &nbsp;|&nbsp; ₱10K–₱18K = <strong>₱2,000</strong> &nbsp;|&nbsp; ₱18K–₱25K = <strong>₱3,000</strong> &nbsp;|&nbsp; ₱25K–₱40K = <strong>₱5,000</strong><br>
+                ₱40K–₱60K = <strong>₱8,000</strong> &nbsp;|&nbsp; ₱60K–₱80K = <strong>₱10,000</strong> &nbsp;|&nbsp; ₱80K+ = <strong>₱15,000</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="fold red">
+          <button class="fold-btn" type="button" aria-expanded="false">Dili namo buhaton</button>
+          <div class="fold-body">
+            <p class="keep">Unsa ang wala namo ginabuhat:</p>
+            <ul>
+              <li><strong>Dili mi nag-cleaning</strong> sa property o unit</li>
+              <li><strong>Dili mi caretaker</strong> o magdumala sa property</li>
+              <li><strong>Dili mi magkolekta</strong> ug monthly rent — kamo na mag-arrange</li>
+              <li><strong>Dili mi mag-guarantee</strong> sa behaviour sa tenant pagkahuman sa move-in</li>
+              <li><strong>Dili mi mag-resolve</strong> ug away between landlord ug tenant</li>
+              <li><strong>Dili mi mag-inspect</strong> o mag-ocular visit sa property</li>
+              <li><strong>Dili mi mag-verify</strong> sa physical condition sa property</li>
+              <li><strong>Dili mi maghatag</strong> ug legal advice sa bisan kinsa</li>
+              <li><strong>Dili mi guarantor</strong> sa unpaid rent</li>
+              <li><strong>Dili mi mag-handle</strong> ug utility transfers o setup (tubig, kuryente, internet)</li>
+              <li><strong>Dili mi mag-renew</strong> ug contract automatically — kamo na mag-arrange sa renewal</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Tips</button>
+          <div class="fold-body">
+            <p class="keep">Tips para safe ka:</p>
+            <ul>
+              <li><strong>Moadto gyud ka sa property mismo</strong> sa dili pa mo-rent — para makita nimo sa imong kaugalingon</li>
+              <li>Kung mag-meet mo sa landlord, pwede ka magdala ug kauban</li>
+              <li>Ayaw gyud ug bayad kung wala pa ka kabisita sa unit ug wala pa ka sure</li>
+              <li>Tan-awa ang kontrata o lease agreement sa dili pa mo-sign</li>
+              <li>Klaro-ha kung pila ang deposit, advance, ug monthly rent</li>
+              <li>Pangutana kung naay utilities nga apil (tubig, kuryente, wifi)</li>
+              <li>Kuhai ug litrato ang unit sa dili pa ka mo-move in — para naa kay proof sa condition</li>
+              <li>Kung naa kay duda o pangutana, <strong>message ra namo — libre ra, tabangan ka namo</strong></li>
+            </ul>
+          </div>
+        </div>
         </div>
       </div>
 
       <!-- English Version (Hidden by default) -->
-      <div id="englishContent" style="display:none;">
+      <div id="englishContent" class="fold-lang" style="display:none;">
         <p style="font-size:1rem; color:#6b21a8; margin:0 0 16px 0; line-height:1.7; text-align:center;">
           CebuRentMarket is <strong>just a platform</strong> — a website where landlords or property owners can post their house, room, condo, or apartment for rent. <strong>We are not real estate agents, not brokers, and we don't charge any hidden fees.</strong>
         </p>
         <div style="background:#581c87; color:#fff; border-radius:10px; padding:14px 20px; margin-bottom:16px; text-align:center; font-size:0.95rem; line-height:1.6;">
           &#127758; <strong>Our platform is worldwide!</strong> OFWs, business people outside the Philippines, and anyone looking for rentals in Cebu can view and install CebuRentMarket from anywhere in the world. <a href="install.html" style="color:#fff; text-decoration:underline; font-weight:700;">Click here to Install</a>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">If you're looking for a rental (Tenant):</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li>Browsing listings on the website is completely free</li>
-            <li>If you find a property you like, <strong>submit an inquiry through our platform</strong></li>
-            <li>We'll connect you with the property owner after your inquiry</li>
-            <li>You can visit the property in person before renting — but <strong>we are not agents</strong>, we won't accompany you on viewings</li>
-            <li>You and the landlord arrange the terms directly — we only step in to provide the official rental agreement</li>
-            <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Once you finalize your rental, a signed rental agreement will be provided by CebuRentMarket — this is your legal protection as a tenant.</strong></li>
-            <li><strong style="color:#dc2626;">Please note:</strong> If you proceed with renting without going through CebuRentMarket's process, we cannot guarantee your protection or provide the rental agreement.</li>
-          </ul>
-        </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">If you're renting out a property (Landlord):</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li>Just submit your property details on our website</li>
-            <li>Once approved, your property will be seen by thousands of tenants online</li>
-            <li><strong>Worldwide reach!</strong> OFWs, business people outside the Philippines, and anyone looking for rentals in Cebu can view and install our platform from anywhere in the world</li>
-            <li>You set your own rental price</li>
-            <li><strong style="background:#fef08a; padding:2px 6px; border-radius:4px;">Check the agreement before listing your property</strong></li>
-            <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">A rental agreement will be provided — protecting you legally from day one.</strong> Once a tenant is found, we'll notify you so we can finalize the agreement.</li>
-            <li>Our platform fee is <strong>only collected after a successful rental</strong> — you pay nothing upfront.</li>
-          </ul>
-        </div>
-        <div style="background:#fefce8; border-radius:12px; padding:20px; margin-bottom:14px; border:2px solid #ca8a04;">
-          <p style="font-weight:700; color:#854d0e; margin:0 0 10px 0; font-size:1.05rem;">📋 EXAMPLE — So you understand how it works:</p>
-          <p style="color:#713f12; margin:0 0 8px 0; line-height:1.8;">You have an <strong>apartment for rent at ₱8,000/month</strong>. Here's what happens:</p>
-          <ol style="margin:0; padding-left:20px; color:#713f12; line-height:2;">
-            <li>You submit your property on CebuRentMarket — <strong>FREE, no charge</strong></li>
-            <li>We verify and post your listing — seen by thousands of tenants</li>
-            <li>A tenant inquires and wants to rent your apartment</li>
-            <li>We notify you that a tenant has been found</li>
-            <li>You pay a <strong>one-time platform fee of ₱1,000</strong> via GCash</li>
-            <li>We prepare the <strong>rental agreement</strong> to protect both you and the tenant</li>
-            <li>Done! You and the tenant deal directly from here — CebuRentMarket steps out</li>
-          </ol>
-          <div style="background:#fff; border-radius:8px; padding:12px; margin-top:12px;">
-            <p style="margin:0; color:#854d0e; font-size:0.9rem; line-height:1.6;"><strong>Fee Table:</strong></p>
-            <p style="margin:4px 0 0; color:#713f12; font-size:0.85rem; line-height:1.8;">
-              Below ₱10K = <strong>₱1,000</strong> &nbsp;|&nbsp; ₱10K–₱18K = <strong>₱2,000</strong> &nbsp;|&nbsp; ₱18K–₱25K = <strong>₱3,000</strong> &nbsp;|&nbsp; ₱25K–₱40K = <strong>₱5,000</strong><br>
-              ₱40K–₱60K = <strong>₱8,000</strong> &nbsp;|&nbsp; ₱60K–₱80K = <strong>₱10,000</strong> &nbsp;|&nbsp; ₱80K+ = <strong>₱15,000</strong>
-            </p>
+        <p class="click-hint">Click a title &#9662;</p>
+        <div class="sheets">
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Tenant</button>
+          <div class="fold-body">
+            <p class="keep">If you're looking for a rental (Tenant):</p>
+            <ul>
+              <li>Browsing listings on the website is completely free</li>
+              <li>If you find a property you like, <strong>submit an inquiry through our platform</strong></li>
+              <li>We'll connect you with the property owner after your inquiry</li>
+              <li>You can visit the property in person before renting — but <strong>we are not agents</strong>, we won't accompany you on viewings</li>
+              <li>You and the landlord arrange the terms directly — we only step in to provide the official rental agreement</li>
+              <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">Once you finalize your rental, a signed rental agreement will be provided by CebuRentMarket — this is your legal protection as a tenant.</strong></li>
+              <li><strong style="color:#dc2626;">Please note:</strong> If you proceed with renting without going through CebuRentMarket's process, we cannot guarantee your protection or provide the rental agreement.</li>
+            </ul>
           </div>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #dc2626;">
-          <p style="font-weight:700; color:#dc2626; margin:0 0 8px 0;">What we don't do:</p>
-          <ul style="margin:0; padding-left:20px; color:#555; line-height:1.8;">
-            <li><strong>We don't clean</strong> the property or unit</li>
-            <li><strong>We are not caretakers</strong> or property managers</li>
-            <li><strong>We don't collect</strong> monthly rent — you arrange that yourselves</li>
-            <li><strong>We don't guarantee</strong> tenant behavior after move-in</li>
-            <li><strong>We don't resolve</strong> disputes between landlord and tenant</li>
-            <li><strong>We don't conduct</strong> property inspections or ocular visits</li>
-            <li><strong>We don't verify</strong> the physical condition of the property</li>
-            <li><strong>We don't provide</strong> legal advice to either party</li>
-            <li><strong>We don't act as guarantor</strong> for unpaid rent</li>
-            <li><strong>We don't handle</strong> utility transfers or setup (water, electricity, internet)</li>
-            <li><strong>We don't renew</strong> contracts automatically — renewal is between landlord and tenant directly</li>
-          </ul>
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Landlord</button>
+          <div class="fold-body">
+            <p class="keep">If you're renting out a property (Landlord):</p>
+            <ul>
+              <li>Just submit your property details on our website</li>
+              <li>Once approved, your property will be seen by thousands of tenants online</li>
+              <li><strong>Worldwide reach!</strong> OFWs, business people outside the Philippines, and anyone looking for rentals in Cebu can view and install our platform from anywhere in the world</li>
+              <li>You set your own rental price</li>
+              <li><strong style="background:#fef08a; padding:2px 6px; border-radius:4px;">Check the agreement before listing your property</strong></li>
+              <li><strong style="background:#e9d5ff; padding:2px 6px; border-radius:4px;">A rental agreement will be provided — protecting you legally from day one.</strong> Once a tenant is found, we'll notify you so we can finalize the agreement.</li>
+              <li>Our platform fee is <strong>only collected after a successful rental</strong> — you pay nothing upfront.</li>
+            </ul>
+          </div>
         </div>
-        <div style="background:#fff; border-radius:12px; padding:20px; margin-bottom:14px; border-left:4px solid #7B1FA2;">
-          <p style="font-weight:700; color:#581c87; margin:0 0 8px 0;">Tips to stay safe:</p>
-          <ul style="margin:0; padding-left:20px; color:#6b21a8; line-height:1.8;">
-            <li><strong>Always visit the property in person</strong> before renting — so you can see it for yourself</li>
-            <li>When meeting the landlord, bring someone with you</li>
-            <li>Never pay if you haven't visited the unit and aren't sure yet</li>
-            <li>Read the contract or lease agreement before signing</li>
-            <li>Clarify how much the deposit, advance, and monthly rent are</li>
-            <li>Ask if any utilities are included (water, electricity, wifi)</li>
-            <li>Take photos of the unit before moving in — so you have proof of its condition</li>
-            <li>If you have any doubts or questions, <strong>just message us — it's free, we'll help you</strong></li>
-          </ul>
+        <div class="fold gold">
+          <button class="fold-btn" type="button" aria-expanded="false">Example</button>
+          <div class="fold-body">
+            <p class="keep">📋 EXAMPLE — So you understand how it works:</p>
+            <p style="color:#713f12; margin:0 0 8px 0; line-height:1.8;">You have an <strong>apartment for rent at ₱8,000/month</strong>. Here's what happens:</p>
+            <ol style="margin:0; padding-left:20px; color:#713f12; line-height:2;">
+              <li>You submit your property on CebuRentMarket — <strong>FREE, no charge</strong></li>
+              <li>We verify and post your listing — seen by thousands of tenants</li>
+              <li>A tenant inquires and wants to rent your apartment</li>
+              <li>We notify you that a tenant has been found</li>
+              <li>You pay a <strong>one-time platform fee of ₱1,000</strong> via GCash</li>
+              <li>We prepare the <strong>rental agreement</strong> to protect both you and the tenant</li>
+              <li>Done! You and the tenant deal directly from here — CebuRentMarket steps out</li>
+            </ol>
+            <div style="background:#fff; border-radius:8px; padding:12px; margin-top:12px;">
+              <p style="margin:0; color:#854d0e; font-size:0.9rem; line-height:1.6;"><strong>Fee Table:</strong></p>
+              <p style="margin:4px 0 0; color:#713f12; font-size:0.85rem; line-height:1.8;">
+                Below ₱10K = <strong>₱1,000</strong> &nbsp;|&nbsp; ₱10K–₱18K = <strong>₱2,000</strong> &nbsp;|&nbsp; ₱18K–₱25K = <strong>₱3,000</strong> &nbsp;|&nbsp; ₱25K–₱40K = <strong>₱5,000</strong><br>
+                ₱40K–₱60K = <strong>₱8,000</strong> &nbsp;|&nbsp; ₱60K–₱80K = <strong>₱10,000</strong> &nbsp;|&nbsp; ₱80K+ = <strong>₱15,000</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="fold red">
+          <button class="fold-btn" type="button" aria-expanded="false">We don't do</button>
+          <div class="fold-body">
+            <p class="keep">What we don't do:</p>
+            <ul>
+              <li><strong>We don't clean</strong> the property or unit</li>
+              <li><strong>We are not caretakers</strong> or property managers</li>
+              <li><strong>We don't collect</strong> monthly rent — you arrange that yourselves</li>
+              <li><strong>We don't guarantee</strong> tenant behavior after move-in</li>
+              <li><strong>We don't resolve</strong> disputes between landlord and tenant</li>
+              <li><strong>We don't conduct</strong> property inspections or ocular visits</li>
+              <li><strong>We don't verify</strong> the physical condition of the property</li>
+              <li><strong>We don't provide</strong> legal advice to either party</li>
+              <li><strong>We don't act as guarantor</strong> for unpaid rent</li>
+              <li><strong>We don't handle</strong> utility transfers or setup (water, electricity, internet)</li>
+              <li><strong>We don't renew</strong> contracts automatically — renewal is between landlord and tenant directly</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fold">
+          <button class="fold-btn" type="button" aria-expanded="false">Tips</button>
+          <div class="fold-body">
+            <p class="keep">Tips to stay safe:</p>
+            <ul>
+              <li><strong>Always visit the property in person</strong> before renting — so you can see it for yourself</li>
+              <li>When meeting the landlord, bring someone with you</li>
+              <li>Never pay if you haven't visited the unit and aren't sure yet</li>
+              <li>Read the contract or lease agreement before signing</li>
+              <li>Clarify how much the deposit, advance, and monthly rent are</li>
+              <li>Ask if any utilities are included (water, electricity, wifi)</li>
+              <li>Take photos of the unit before moving in — so you have proof of its condition</li>
+              <li>If you have any doubts or questions, <strong>just message us — it's free, we'll help you</strong></li>
+            </ul>
+          </div>
+        </div>
         </div>
       </div>
 
       <p style="text-align:center; color:#6b21a8; margin:8px 0 0 0;">Gusto mopalit ug yuta? <a href="../index.html" style="color:#16a34a; font-weight:700;">Adto sa CebuLandMarket →</a></p>
     </div>
   </section>
+  <script>
+    document.querySelectorAll(".fold-section .fold-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var fold = btn.parentElement;
+        var willOpen = !fold.classList.contains("open");
+        fold.parentElement.querySelectorAll(".fold").forEach(function (other) {
+          other.classList.remove("open");
+          other.querySelector(".fold-btn").setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) { fold.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+      });
+    });
+  </script>
 
   <!-- Search Bar -->
   <section class="search-section">
